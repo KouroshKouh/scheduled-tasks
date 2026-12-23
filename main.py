@@ -52,7 +52,7 @@ with open("birthdays.csv") as birthdays:
     Cont_day=birthdays.readlines()
     new_list = [line.strip().split(",") for line in Cont_day]
 
-for for i in new_list[1:]:
+for i in new_list[1:]:
     # for j in i:
     sec_email = i[1]
     compare(i)
