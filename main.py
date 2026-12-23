@@ -43,7 +43,7 @@ def fun_send(ran_quote):
         # connection.close()
 
 def compare(i):
-    if  i[3] == str(month) and i[4] == str(day):
+    if int(i[3]) == month and int(i[4]) == day::
         print(f"Today is Birth day of: {i[0]} and her/his email is {i[1]}")
         fun_send(ran_quote)
 
@@ -52,7 +52,7 @@ with open("birthdays.csv") as birthdays:
     Cont_day=birthdays.readlines()
     new_list = [line.strip().split(",") for line in Cont_day]
 
-for i in new_list:
+for for i in new_list[1:]:
     # for j in i:
     sec_email = i[1]
     compare(i)
