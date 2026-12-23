@@ -43,7 +43,7 @@ def fun_send(ran_quote):
         # connection.close()
 
 def compare(i):
-    if int(i[3]) == month and int(i[4]) == day::
+    if int(i[3]) == month and int(i[4]) == day:
         print(f"Today is Birth day of: {i[0]} and her/his email is {i[1]}")
         fun_send(ran_quote)
 
