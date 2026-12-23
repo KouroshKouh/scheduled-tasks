@@ -15,7 +15,7 @@ import smtplib
 import datetime as dt
 import random
 my_email = "kouroshkutm@gmail.com"
-password = "wfgv bpmq dhwp loih"
+password = "wfgmv bpmnq dhwop loiqh"
 
 with open("quotes.txt") as file:
     quotes=file.readlines()
