@@ -1,38 +1,69 @@
-# To run and test the code you need to update 4 places:
-# 1. Change MY_EMAIL/MY_PASSWORD to your own details.
-# 2. Go to your email provider and make it allow less secure apps.
-# 3. Update the SMTP ADDRESS to match your email provider.
-# 4. Update birthdays.csv to contain today's month and day.
-# See the solution video in the 100 Days of Python Course for explainations.
-
-
-from datetime import datetime
-import pandas
+##################### Extra Hard Starting Project ######################
 import random
+import datetime as dt
+import pandas as pd
 import smtplib
-import os
 
-# import os and use it to get the Github repository secrets
-MY_EMAIL = os.environ.get("MY_EMAIL")
-MY_PASSWORD = os.environ.get("MY_PASSWORD")
+date_today = dt.date.today()
+year = date_today.year
+month = date_today.month
+day = date_today.day
+print(year)
+print(month)
+print(day)
+import smtplib
+import datetime as dt
+import random
+my_email = "kouroshkutm@gmail.com"
+password = "wfgv bpmq dhwp loih"
 
-today = datetime.now()
-today_tuple = (today.month, today.day)
+with open("quotes.txt") as file:
+    quotes=file.readlines()
+    ran_quote=(random.choice(quotes))
+print(ran_quote)
 
-data = pandas.read_csv("birthdays.csv")
-birthdays_dict = {(data_row["month"], data_row["day"])                  : data_row for (index, data_row) in data.iterrows()}
-if today_tuple in birthdays_dict:
-    birthday_person = birthdays_dict[today_tuple]
-    file_path = f"letter_templates/letter_{random.randint(1, 3)}.txt"
-    with open(file_path) as letter_file:
-        contents = letter_file.read()
-        contents = contents.replace("[NAME]", birthday_person["name"])
 
-    with smtplib.SMTP("YOUR EMAIL PROVIDER SMTP SERVER ADDRESS") as connection:
+letter_number = random.randint(1, 3)
+def choose_ket():
+    with open(f"letter_templates/letter_{letter_number}.txt", "r") as file:
+        letter = file.read()
+        letter = letter.replace("[NAME]", i[0])
+        print("letter:", letter)
+        return letter
+
+
+def fun_send(ran_quote):
+
+    with smtplib.SMTP('smtp.gmail.com',587) as connection:
         connection.starttls()
-        connection.login(MY_EMAIL, MY_PASSWORD)
-        connection.sendmail(
-            from_addr=MY_EMAIL,
-            to_addrs=birthday_person["email"],
-            msg=f"Subject:Happy Birthday!\n\n{contents}"
-        )
+        connection.login(my_email,password)
+        m=choose_ket()
+        connection.sendmail(from_addr=my_email,to_addrs= sec_email,msg=f"Subject: Hello World\n\n {m}!!!")
+        # connection.quit()
+        # connection.close()
+
+def compare(i):
+    if i[2] == str(year) and i[3] == str(month) and i[4] == str(day):
+        print(f"Today is Birth day of: {i[0]} and her/his email is {i[1]}")
+        fun_send(ran_quote)
+
+
+with open("birthdays.csv") as birthdays:
+    Cont_day=birthdays.readlines()
+    new_list = [line.strip().split(",") for line in Cont_day]
+
+for i in new_list:
+    # for j in i:
+    sec_email = i[1]
+    compare(i)
+
+
+# 2. Check if today matches a birthday in the birthdays.csv
+
+# 3. If step 2 is true, pick a random letter from letter templates and replace the [NAME] with the person's actual name from birthdays.csv
+
+# 4. Send the letter generated in step 3 to that person's email address.
+
+
+
+
